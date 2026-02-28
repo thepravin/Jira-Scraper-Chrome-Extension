@@ -1,0 +1,27 @@
+{
+    "manifest_version": 3,
+    "name": "Jira Scraper",
+    "version": "1.0.0",
+    "description": "Scrape Jira ticket details to a webhook.",
+    "action": {
+        "default_popup": "index.html"
+    },
+    "permissions": [
+        "activeTab",
+        "scripting"
+    ],
+    "host_permissions": [
+        "<all_urls>"
+    ],
+    "content_scripts": [
+        {
+            "js": [
+                "src/content/index.ts"
+            ],
+            "matches": [
+                "*://*.atlassian.net/*",
+                "<all_urls>"
+            ]
+        }
+    ]
+}

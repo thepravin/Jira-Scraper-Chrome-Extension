@@ -1,58 +1,9 @@
 import { useEffect, useState } from 'react';
 import { JiraTicketData } from './types';
+import { MODULE_OPTIONS, LAST_WEEK_STATUS_OPTIONS, STATUS_OPTIONS } from './options';
 
-// Replace with your actual Google Apps Script Webhook URL
-const WEBHOOK_URL = 'https://script.google.com/a/macros/bigtincan.com/s/AKfycbyrNtp2lflOWV36aD4bVnxUPKihZVdNvmGV_x4QS9LohMcG1p0A-cv0ZGvBlHT-PH_kHw/exec';
-
-const MODULE_OPTIONS = [
-  "",
-  "CloudServices",
-  "Config",
-  "CRMCon",
-  "Dashboard",
-  "Device API, iOS",
-  "DeviceAPI",
-  "DSR",
-  "DTO Migration",
-  "Email",
-  "File",
-  "iOS",
-  "MigtoTypeScript",
-  "PitchBuilder",
-  "PubAPI",
-  "Search",
-  "Share",
-  "SQS",
-  "Story",
-  "Tab",
-  "Template",
-  "Users"
-];
-
-const LAST_WEEK_STATUS_OPTIONS = [
-  "",
-  "Carry Forward",
-  "Code review",
-  "Done",
-  "In Development",
-  "In Progress",
-  "New",
-  "New Issue by Qa",
-  "Not Started",
-  "Ready For Testing"
-];
-
-const STATUS_OPTIONS = [
-  "",
-  "Code review",
-  "Done",
-  "In Development",
-  "In Progress",
-  "New Issue by Qa",
-  "Not Started",
-  "Ready For Testing",
-  "Ready to Merge"
-];
+// Webhook URL from environment variable
+const WEBHOOK_URL = import.meta.env.VITE_GOOGLE_SHEET_WEBHOOK_URL;
 
 function App() {
   const [formData, setFormData] = useState<JiraTicketData | null>(null);
@@ -93,9 +44,11 @@ function App() {
 
               const rawTitle = titleEl ? titleEl.textContent?.trim() || "" : "";
               // Fall back to window.location.href to capture the current Jira ticket URL if the element isn't found
-              const ticketId = ticketIdEl ? ticketIdEl.textContent?.trim() || "" : window.location.href;
-              const ticketIdUrl = ticketId ? `https://bigtincan.atlassian.net/browse/${ticketId}` : "";
+              const fullTicketId = ticketIdEl ? ticketIdEl.textContent?.trim() || "" : window.location.href;
+              const ticketIdUrl = fullTicketId ? `https://bigtincan.atlassian.net/browse/${fullTicketId}` : "";
               const rawStatus = statusEl ? statusEl.textContent?.trim() || "" : "";
+              const ticketId = fullTicketId.split('-')[1] || fullTicketId;
+              const ticketNumber = ticketId;
 
               let mappedPriority: 'H' | 'M' | 'L' | 'C' = 'M';
               if (priorityEl) {
@@ -145,8 +98,9 @@ function App() {
 
               return {
                 week,
-                teamMember: "Pravin Nalawade",
+                teamMember: import.meta.env.VITE_TEAM_MEMBER_NAME,
                 ticketId,
+                ticketNumber,
                 module1: "",
                 module2: "",
                 taskId: ticketIdUrl,

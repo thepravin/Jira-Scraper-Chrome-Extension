@@ -12,16 +12,5 @@
     ],
     "host_permissions": [
         "<all_urls>"
-    ],
-    "content_scripts": [
-        {
-            "js": [
-                "src/content/index.ts"
-            ],
-            "matches": [
-                "*://*.atlassian.net/*",
-                "<all_urls>"
-            ]
-        }
     ]
 }
